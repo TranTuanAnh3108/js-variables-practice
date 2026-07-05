@@ -2,36 +2,39 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Bài 3 — So sánh hai số</title>
+    <title>Bài 3 — Biểu thức toán học nhiều toán tử</title>
 </head>
 <body>
-    <h1>Kết quả so sánh được hiển thị trong Console (F12) và màn hình</h1>
-    <div id="result"></div>
+    <h1>Bài 3 — Biểu thức toán học nhiều toán tử</h1>
+    <p>Kết quả đã được hiển thị qua: <b>alert()</b>, <b>document.write()</b> và <b>console.log()</b> (F12).</p>
 
     <script>
-        // Nhận vào 2 số từ người dùng (ép kiểu về Number để so sánh chính xác)
-        let a = Number(prompt("Nhập vào số a:"));
-        let b = Number(prompt("Nhập vào số b:"));
+        // 1. Khai báo các biến với giá trị cho trước
+        let a = 10;
+        let b = 5;
+        let c = 20;
+        let d = 15;
 
-        // Thực hiện các phép so sánh
-        let bangNhau = (a == b);
-        let lonHon = (a > b);
-        let khacNhau = (a != b);
+        // 2. Tính giá trị của biểu thức: a + b * c - d / 2
+        // Thứ tự ưu tiên toán tử trong JavaScript:
+        // - Nhân (*) và Chia (/) được tính trước, từ trái qua phải.
+        //   + b * c = 5 * 20 = 100
+        //   + d / 2 = 15 / 2 = 7.5
+        // - Cộng (+) và Trừ (-) được tính sau, từ trái qua phải.
+        //   + a + 100 = 10 + 100 = 110
+        //   + 110 - 7.5 = 102.5
+        let ketQua = a + b * c - d / 2;
 
-        // In kết quả ra console
-        console.log(`Kiểm tra ${a} == ${b}:`, bangNhau);
-        console.log(`Kiểm tra ${a} > ${b}:`, lonHon);
-        console.log(`Kiểm tra ${a} != ${b}:`, khacNhau);
+        // 3. Hiển thị kết quả bằng 3 cách:
 
-        // Hiển thị ra màn hình HTML
-        document.getElementById("result").innerHTML = `
-            <p>Số a: <b>${a}</b>, Số b: <b>${b}</b></p>
-            <ul>
-                <li>a có bằng b không (==): <b>${bangNhau}</b></li>
-                <li>a có lớn hơn b không (&gt;): <b>${lonHon}</b></li>
-                <li>a có khác b không (!=): <b>${khacNhau}</b></li>
-            </ul>
-        `;
+        // Cách 1: Dùng alert() để hiển thị hộp thoại thông báo
+        alert("Kết quả biểu thức bằng alert(): " + ketQua);
+
+        // Cách 2: Dùng document.write() để in trực tiếp ra trang web
+        document.write("<h3>Kết quả hiển thị bằng document.write(): " + ketQua + "</h3>");
+
+        // Cách 3: Dùng console.log() để in kết quả trong tab Console (Nhấn F12 để xem)
+        console.log("Kết quả biểu thức bằng console.log():", ketQua);
     </script>
 </body>
 </html>

@@ -2,43 +2,26 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Bài 1 — Tính biểu thức hỗn hợp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Thông Tin Cá Nhân</title>
 </head>
 <body>
-    <h1>Kiểm tra Console (F12) để xem từng bước giải thích</h1>
+
+    <h1>Kiểm tra thông tin cá nhân trong Console</h1>
+    <p>F12 (hoặc Chuột phải -> Kiểm tra / Inspect) và chọn tab <strong>Console</strong> để xem kết quả.</p>
 
     <script>
-        // Biểu thức gốc: 10 * (2 + '3') - '30' + 20 / '5' - 1 - ('11' + 5 / '6')
+        // Khai báo các biến thông tin cá nhân
+        let hoTen = "Trần Tuấn Anh";
+        let tuoi = 20;
+        let chungChi = "Tiếng Nhật N3"; // Biến thêm nếu muốn
 
-        // Bước 1: Tính toán trong dấu ngoặc thứ nhất (2 + '3')
-        // Toán tử + khi kết hợp với String sẽ thực hiện phép nối chuỗi. 2 chuyển thành '2'.
-        // '2' + '3' = '23' (Kiểu dữ liệu: String)
-        let step1 = '23'; 
-
-        // Bước 2: Tính toán trong dấu ngoặc thứ hai ('11' + 5 / '6')
-        // Phép chia 5 / '6' được ưu tiên trước. '6' được ép kiểu thành số 6.
-        // 5 / 6 = 0.8333333333333334
-        // Tiếp theo là phép cộng: '11' + 0.8333333333333334. Do '11' là chuỗi nên thực hiện nối chuỗi.
-        let step2 = '11' + (5 / 6); // Kết quả: '110.83333333333334' (Kiểu dữ liệu: String)
-
-        // Ráp lại biểu thức sau khi giải quyết ngoặc:
-        // Biểu thức lúc này: 10 * '23' - '30' + 20 / '5' - 1 - '110.83333333333334'
-
-        // Bước 3: Thực hiện nhân chia trước, từ trái sang phải
-        // 10 * '23' -> '23' ép thành số 23 -> 10 * 23 = 230
-        // 20 / '5'  -> '5' ép thành số 5   -> 20 / 5 = 4
-        // Biểu thức lúc này: 230 - '30' + 4 - 1 - '110.83333333333334'
-
-        // Bước 4: Thực hiện cộng trừ từ trái sang phải
-        // 230 - '30' -> '30' ép thành số 30 -> 230 - 30 = 200
-        // 200 + 4    -> 204
-        // 204 - 1    -> 203
-        // 203 - '110.83333333333334' -> Chuỗi được ép thành số -> 203 - 110.83333333333334
-
-        let ketQua = 10 * (2 + '3') - '30' + 20 / '5' - 1 - ('11' + 5 / '6');
-
-        console.log("Kết quả cuối cùng của biểu thức là: ", ketQua);
-        document.write("<h3>Kết quả cuối cùng của biểu thức là: " + ketQua + "</h3>");
+        // Dùng console.log() để in ra thông tin theo định dạng yêu cầu
+        console.log("Tên: " + hoTen + ", Tuổi: " + tuoi + ", Chứng chỉ: " + chungChi);
+        
+        // Hoặc bạn có thể dùng Template Literal (dấu backtick `) viết sẽ gọn hơn:
+        // console.log(`Tên: ${hoTen}, Tuổi: ${tuoi}, Chứng chỉ: ${chungChi}`);
     </script>
+
 </body>
 </html>
