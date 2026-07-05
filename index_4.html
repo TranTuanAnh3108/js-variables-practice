@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 4 — Diện tích & Chu vi HCN</title>
+</head>
+<body>
+    <h1>Tính diện tích và chu vi hình chữ nhật</h1>
+    <h3>Kết quả đã được in tại Console (Bấm F12 để kiểm tra)</h3>
+    <div id="display"></div>
+
+    <script>
+        // Nhận dữ liệu từ prompt và chuyển đổi sang kiểu số (Number)
+        let chieuDai = Number(prompt("Nhập vào chiều dài hình chữ nhật:"));
+        let chieuRong = Number(prompt("Nhập vào chiều rộng hình chữ nhật:"));
+
+        // Tính toán diện tích và chu vi
+        let dienTich = chieuDai * chieuRong;
+        let chuVi = 2 * (chieuDai + chieuRong);
+
+        // In kết quả ra console.log() theo yêu cầu đề bài
+        console.log("---- KẾT QUẢ TÍNH TOÁN ----");
+        console.log("Chiều dài: " + chieuDai);
+        console.log("Chiều rộng: " + chieuRong);
+        console.log("Diện tích hình chữ nhật: " + dienTich);
+        console.log("Chu vi hình chữ nhật: " + chuVi);
+
+        // Hiển thị thêm lên giao diện để dễ quan sát
+        document.getElementById("display").innerHTML = `
+            <p>Chiều dài: ${chieuDai} | Chiều rộng: ${chieuRong}</p>
+            <p><b>Diện tích:</b> ${dienTich}</p>
+            <p><b>Chu vi:</b> ${chuVi}</p>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3 — So sánh hai số</title>
+</head>
+<body>
+    <h1>Kết quả so sánh được hiển thị trong Console (F12) và màn hình</h1>
+    <div id="result"></div>
+
+    <script>
+        // Nhận vào 2 số từ người dùng (ép kiểu về Number để so sánh chính xác)
+        let a = Number(prompt("Nhập vào số a:"));
+        let b = Number(prompt("Nhập vào số b:"));
+
+        // Thực hiện các phép so sánh
+        let bangNhau = (a == b);
+        let lonHon = (a > b);
+        let khacNhau = (a != b);
+
+        // In kết quả ra console
+        console.log(`Kiểm tra ${a} == ${b}:`, bangNhau);
+        console.log(`Kiểm tra ${a} > ${b}:`, lonHon);
+        console.log(`Kiểm tra ${a} != ${b}:`, khacNhau);
+
+        // Hiển thị ra màn hình HTML
+        document.getElementById("result").innerHTML = `
+            <p>Số a: <b>${a}</b>, Số b: <b>${b}</b></p>
+            <ul>
+                <li>a có bằng b không (==): <b>${bangNhau}</b></li>
+                <li>a có lớn hơn b không (&gt;): <b>${lonHon}</b></li>
+                <li>a có khác b không (!=): <b>${khacNhau}</b></li>
+            </ul>
+        `;
+    </script>
+</body>
+</html>
